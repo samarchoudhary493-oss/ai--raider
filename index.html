@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#101820">
+  <meta name="description" content="AI RIDER — a voice-first riding companion for safer, smarter journeys.">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <title>AI RIDER — Riding Companion</title>
+  <style>
+    :root{color-scheme:dark;--bg:#0b1117;--panel:#141e27;--panel2:#1b2934;--text:#edf4f7;--muted:#9eb0bb;--accent:#62e6bd;--danger:#ff666e;--line:#293944}
+    *{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 90% 0%,#18343b 0,transparent 35%),var(--bg);color:var(--text);font:16px system-ui,-apple-system,sans-serif}
+    main{max-width:760px;margin:auto;padding:22px 16px 48px}.top{display:flex;justify-content:space-between;align-items:center;gap:12px}.brand{font-size:14px;letter-spacing:3px;color:var(--accent);font-weight:800}.status{font-size:12px;color:var(--muted);border:1px solid var(--line);border-radius:30px;padding:7px 10px}
+    h1{font-size:clamp(30px,8vw,48px);line-height:1.02;margin:24px 0 8px;letter-spacing:-1.5px}.sub{color:var(--muted);line-height:1.5;margin:0 0 22px}
+    .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.card{background:linear-gradient(145deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:18px;padding:16px;min-width:0}
+    .wide{grid-column:1/-1}.eyebrow{font-size:11px;letter-spacing:1.5px;color:var(--muted);text-transform:uppercase}.card h2{font-size:18px;margin:8px 0}.card p{font-size:13px;line-height:1.45;color:var(--muted);margin:5px 0 12px}
+    button,select,input{font:inherit}button{border:0;border-radius:12px;background:var(--accent);color:#071711;font-weight:750;padding:12px 14px;cursor:pointer;width:100%}button.secondary{background:#293b47;color:var(--text);border:1px solid #3a505d}button.danger{background:var(--danger);color:#25090b}.actions{display:flex;gap:8px;flex-wrap:wrap}.actions button{flex:1;min-width:110px}
+    select,input{width:100%;background:#0d151c;color:var(--text);border:1px solid var(--line);border-radius:10px;padding:11px;margin-top:7px}
+    .assistant{display:flex;gap:10px;align-items:center}.mic{width:58px;height:58px;border-radius:50%;font-size:24px;flex:0 0 58px}.response{font-size:14px;color:var(--text);line-height:1.5;min-height:42px}
+    .check{display:flex;gap:10px;align-items:flex-start;margin:12px 0;color:var(--muted);font-size:14px}.check input{width:auto;margin:3px 0;accent-color:var(--accent)}
+    .small{font-size:12px;color:var(--muted);line-height:1.5}.foot{margin-top:20px;border-top:1px solid var(--line);padding-top:16px}
+    @media(max-width:430px){.grid{gap:9px}.card{padding:13px}.actions{flex-direction:column}.actions button{width:100%}}
+  </style>
+</head>
+<body>
+<main>
+  <div class="top"><div class="brand">AI RIDER</div><div class="status" id="connection">● READY</div></div>
+  <h1>Your ride.<br><span style="color:var(--accent)">More prepared.</span></h1>
+  <p class="sub">A simple riding companion for motorcycles, scooters and bicycles. Set up before you move. Never operate the screen while riding.</p>
+
+  <section class="grid">
+    <article class="card wide">
+      <div class="eyebrow">Voice companion · prototype</div>
+      <h2>Ask AI RIDER</h2>
+      <div class="assistant"><button class="mic" id="mic" aria-label="Start voice assistant">🎙️</button><div class="response" id="answer">Tap the microphone while safely stopped, or type a question below.</div></div>
+      <input id="question" placeholder="Try: show nearby fuel stations" autocomplete="off">
+      <div class="actions" style="margin-top:9px"><button id="ask" class="secondary">Ask</button><button id="speak" class="secondary">Read answer aloud</button></div>
+      <p class="small">This first version uses built-in browser voice features and simple local commands. It does not yet connect to a cloud AI model.</p>
+    </article>
+
+    <article class="card">
+      <div class="eyebrow">Emergency</div><h2>Need help?</h2><p>Call your configured emergency number. Set it up before a ride.</p>
+      <input id="emergency" value="112" aria-label="Emergency number">
+      <button class="danger" id="sos" style="margin-top:9px">Call emergency number</button>
+    </article>
+
+    <article class="card">
+      <div class="eyebrow">Navigation</div><h2>Find a route</h2><p>Open directions in your maps app.</p>
+      <input id="destination" placeholder="Enter destination">
+      <button id="navigate">Open directions</button>
+    </article>
+
+    <article class="card">
+      <div class="eyebrow">Nearby help</div><h2>Fuel & repairs</h2><p>Search nearby services in Maps.</p>
+      <div class="actions"><button class="secondary" data-search="petrol pump near me">Fuel</button><button class="secondary" data-search="motorcycle repair near me">Repair</button></div>
+    </article>
+
+    <article class="card">
+      <div class="eyebrow">Ride conditions</div><h2>Weather</h2><p>Check current local conditions before setting off.</p>
+      <button class="secondary" id="weather">Open local weather</button>
+    </article>
+
+    <article class="card wide">
+      <div class="eyebrow">Before you ride</div><h2>Quick safety check</h2>
+      <label class="check"><input type="checkbox"> Brakes and steering feel normal</label>
+      <label class="check"><input type="checkbox"> Tyres / wheels checked</label>
+      <label class="check"><input type="checkbox"> Lights, reflectors and horn work</label>
+      <label class="check"><input type="checkbox"> Helmet / protective gear secured</label>
+      <label class="check"><input type="checkbox"> Phone charged; emergency contact informed</label>
+      <p class="small">A checklist is not a mechanical inspection. Do not ride if the vehicle feels unsafe.</p>
+    </article>
+
+    <article class="card wide">
+      <div class="eyebrow">Personal setup</div><h2>Your riding profile</h2>
+      <label class="small" for="rideType">Vehicle type</label>
+      <select id="rideType"><option>Motorcycle</option><option>Scooter</option><option>Bicycle</option><option>Other</option></select>
+      <label class="small" for="contact" style="display:block;margin-top:10px">Emergency contact (optional, saved on this device)</label>
+      <input id="contact" placeholder="Name or phone number">
+      <button class="secondary" id="save" style="margin-top:10px">Save preferences</button>
+      <p class="small" id="saved">Preferences stay in this browser on this device.</p>
+    </article>
+  </section>
+  <div class="foot small">AI RIDER is a prototype, not an emergency service or a substitute for road signs, safe judgement, or local law. Pull over safely before using the app. SOS opens your phone dialler; it does not automatically send your location or alert anyone.</div>
+</main>
+<script>
+const $ = id => document.getElementById(id);
+const say = text => { $('answer').textContent = text; };
+function runCommand(raw){
+  const q = raw.trim().toLowerCase();
+  if(!q){say("Type or say a question first.");return;}
+  if(/fuel|petrol|gas station/.test(q)){say("Opening a map search for nearby fuel stations.");window.open("https://www.google.com/maps/search/?api=1&query="+encodeURIComponent("fuel station near me"),"_blank");}
+  else if(/repair|mechanic|puncture|flat tyre/.test(q)){say("Opening a map search for nearby repair services.");window.open("https://www.google.com/maps/search/?api=1&query="+encodeURIComponent("vehicle repair near me"),"_blank");}
+  else if(/weather|rain|storm/.test(q)){say("Check the latest local forecast before leaving. Opening weather search.");window.open("https://www.google.com/search?q="+encodeURIComponent("weather near me"),"_blank");}
+  else if(/route|direction|navigate|way/.test(q)){say("Enter your destination in the navigation box and tap Open directions.");}
+  else if(/emergency|help|accident/.test(q)){say("If there is immediate danger, stop in a safe place and call your local emergency number. Use the emergency button only after checking the number.");}
+  else if(/check|before.*ride|safe/.test(q)){say("Complete the pre-ride checklist. Check brakes, tyres, lights, protective gear and your phone charge before moving.");}
+  else {say("I can help with basic riding tasks in this prototype: nearby fuel, repairs, weather, directions and pre-ride checks. A connected AI service is not included yet.");}
+}
+$('ask').onclick=()=>runCommand($('question').value);
+$('question').addEventListener('keydown',e=>{if(e.key==='Enter')runCommand($('question').value)});
+$('speak').onclick=()=>{if(!('speechSynthesis'in window)){say("Speech output is not supported by this browser.");return;}const u=new SpeechSynthesisUtterance($('answer').textContent);speechSynthesis.speak(u);};
+$('mic').onclick=()=>{
+ const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+ if(!SR){say("Voice input is not supported in this browser. Use the text box instead.");return;}
+ const r=new SR();r.lang=navigator.language||"en-IN";r.onresult=e=>{const t=e.results[0][0].transcript;$('question').value=t;runCommand(t)};r.onerror=()=>say("Couldn't hear that. Check microphone permission or type your question.");r.start();
+};
+$('sos').onclick=()=>{const n=$('emergency').value.replace(/[^0-9+]/g,"");if(!n){say("Enter your local emergency number first.");return;}if(confirm("Call "+n+"? Only continue if you need emergency assistance."))location.href="tel:"+n;};
+$('navigate').onclick=()=>{const d=$('destination').value.trim();if(!d){say("Enter a destination first.");return;}window.open("https://www.google.com/maps/dir/?api=1&destination="+encodeURIComponent(d)," _blank".trim());};
+document.querySelectorAll('[data-search]').forEach(b=>b.onclick=()=>window.open("https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(b.dataset.search),"_blank"));
+$('weather').onclick=()=>window.open("https://www.google.com/search?q="+encodeURIComponent("weather near me"),"_blank");
+$('save').onclick=()=>{localStorage.setItem("airider_profile",JSON.stringify({type:$('rideType').value,contact:$('contact').value,emergency:$('emergency').value}));$('saved').textContent="Preferences saved on this device.";};
+try{const p=JSON.parse(localStorage.getItem("airider_profile")||"null");if(p){$('rideType').value=p.type||"Motorcycle";$('contact').value=p.contact||"";$('emergency').value=p.emergency||"112";$('saved').textContent="Saved preferences loaded from this device.";}}catch(e){}
+if('serviceWorker'in navigator && location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
+</script>
+</body>
+</html>

@@ -1,0 +1,9 @@
+{
+  "name": "AI RIDER — Riding Companion",
+  "short_name": "AI RIDER",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#0b1117",
+  "theme_color": "#101820",
+  "description": "A voice-first riding companion prototype."
+}
