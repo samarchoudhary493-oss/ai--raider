@@ -8,6 +8,31 @@
   <link rel="manifest" href="manifest.json">
   <link rel="icon" href="icon.svg" type="image/svg+xml">
   <title>AI RIDER — Riding Companion</title>
+  
+@media (max-width: 600px) {
+  .grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .wide {
+    grid-column: 1 / -1;
+  }
+
+  .card {
+    padding: 16px;
+  }
+
+  .actions {
+    flex-direction: column;
+  }
+
+  .actions button {
+    width: 100%;
+    min-width: 0;
+  }
+}
+
   <style>
     :root{color-scheme:dark;--bg:#0b1117;--panel:#141e27;--panel2:#1b2934;--text:#edf4f7;--muted:#9eb0bb;--accent:#62e6bd;--danger:#ff666e;--line:#293944}
     *{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 90% 0%,#18343b 0,transparent 35%),var(--bg);color:var(--text);font:16px system-ui,-apple-system,sans-serif}
